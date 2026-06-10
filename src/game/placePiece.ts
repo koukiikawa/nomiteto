@@ -1,6 +1,7 @@
 import type { Board } from "./generateBoard";
 import {getRotatedShape,type TetrominoType} from "./tetrominoes";
 
+
 export function canPlacePiece(
   board: Board,
   piece: TetrominoType,
@@ -12,6 +13,8 @@ export function canPlacePiece(
   piece,
   rotation
 );
+
+
 
   for (let r = 0; r < shape.length; r++) {
     for (let c = 0; c < shape[r].length; c++) {
@@ -37,33 +40,6 @@ export function canPlacePiece(
       }
     }
   }
-
-  let hasSupport = false;
-
-for (let r = 0; r < shape.length; r++) {
-  for (let c = 0; c < shape[r].length; c++) {
-
-    if (!shape[r][c]) continue;
-
-    const boardRow = startRow + r;
-    const boardCol = startCol + c;
-
-    // 一番下なら支えあり
-    if (boardRow === board.length - 1) {
-      hasSupport = true;
-      continue;
-    }
-
-    // 真下にブロックがある
-    if (board[boardRow + 1][boardCol]) {
-      hasSupport = true;
-    }
-  }
-}
-
-if (!hasSupport) {
-  return false;
-}
   return true;
 }
 export function placePiece(
@@ -82,13 +58,26 @@ export function placePiece(
 );
 
   for (let r = 0; r < shape.length; r++) {
-    for (let c = 0; c < shape[r].length; c++) {
+  for (let c = 0; c < shape[r].length; c++) {
 
-      if (!shape[r][c]) continue;
+    if (!shape[r][c]) continue;
 
-      newBoard[startRow + r][startCol + c] = piece;
+    const targetRow = startRow + r;
+    const targetCol = startCol + c;
+
+    if (
+      targetRow < 0 ||
+      targetRow >= newBoard.length ||
+      targetCol < 0 ||
+      targetCol >= newBoard[0].length
+    ) {
+      continue;
     }
+
+    newBoard[targetRow][targetCol] =
+      piece;
   }
+}
 
   return newBoard;
 }
