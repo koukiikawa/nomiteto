@@ -34,7 +34,7 @@ const [aceSelecting, setAceSelecting] = useState(false);
 const [timeLeft, setTimeLeft] = useState(7);
 const [currentPlayer, setCurrentPlayer] = useState(1);
 const [showRules, setShowRules] = useState(true);
-const [showResume, setShowResume] = useState(() => !!localStorage.getItem("nomiteto-save"));
+const [showResume, setShowResume] = useState(false);
 const [players, setPlayers] = useState([{name: ""},]);
 const [previewCol, setPreviewCol] = useState(4);
 const [gameStarted, setGameStarted] = useState(false);
@@ -143,10 +143,14 @@ useEffect(() => {
   gameStarted,
 ]);
 useEffect(() => {
-  const saveData =
+  const save =
     localStorage.getItem("nomiteto-save");
 
-  if (saveData) {
+    if (!save) return;
+
+    const data = JSON.parse(save);
+
+  if (data.gameStarted) {
     // eslint-disable-next-line react-hooks/set-state-in-effect
     setShowResume(true);
   }
@@ -521,11 +525,6 @@ useEffect(() => {
     ホールド
   </button>
 </div>
-      <h2>
-        {currentCard
-          ? `現在のカード: ${currentCard}`
-          : "カード未抽選"}
-      </h2>
       {
         currentCard && (
           <div
